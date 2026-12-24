@@ -2,6 +2,7 @@
 using Clinic_Managment.Entities;
 using Clinic_Managment.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace Clinic_Managment.Repository.Classes
 {
@@ -21,6 +22,11 @@ namespace Clinic_Managment.Repository.Classes
            _set.Add(entity);
             return await _dBContext.SaveChangesAsync(ct);
              
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct = default)
+        {
+            return await _set.AnyAsync(predicate, ct);
         }
 
         public async Task<int> DeleteAsync(TEntity entity, CancellationToken ct = default)
