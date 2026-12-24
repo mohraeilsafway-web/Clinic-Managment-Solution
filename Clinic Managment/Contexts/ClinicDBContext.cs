@@ -16,5 +16,6 @@ namespace Clinic_Managment.Contexts
         }
         public DbSet<Clinic> clinics { get; set; }
         public DbSet<Doctor> Doctors { get; set; }
+        public DbSet<Patient> patiants { get; set; }
     }
 }
